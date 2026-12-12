@@ -200,12 +200,10 @@ func TestCustomLoggerIssue68(t *testing.T) {
 	// concurrent requests should only have their info logged once
 	var wg sync.WaitGroup
 	for i := range 10 {
-		wg.Add(1)
 		req := fmt.Sprintf("/example?a=%d", i)
-		go func() {
-			defer wg.Done()
+		wg.Go(func() {
 			performRequest(t, r, "GET", req)
-		}()
+		})
 	}
 	wg.Wait()
 
